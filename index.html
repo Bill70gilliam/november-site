@@ -231,18 +231,26 @@
   .card p{font-size:.97rem;color:#3c4956;flex:1}
   .card .tag{margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
 
-  /* ---- Chinese-language section ---- */
-  #zh h2{max-width:26ch}
-  #zh [lang="zh-Hans"]{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
-  #zh .zh-sub{font-size:1.06rem;color:#33414f;margin-top:14px;max-width:56ch}
-  #zh .card h3{font-size:1.25rem;line-height:1.3}
-  #zh .card h3 .en{display:block;font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:var(--steel);margin-top:6px}
-  #zh .card p{flex:none}
-  #zh .card p + p{margin-top:12px}
-  #zh .card ul{margin:0 0 0 1.1em;font-size:.97rem;color:#3c4956}
-  #zh .card ul + ul{margin-top:12px}
+  /* ---- Other-language sections ---- */
+  :is(#zh,#es,#de) h2{max-width:26ch}
+  :is(#zh,#es,#de) [lang="zh-Hans"]{font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+  :is(#zh,#es,#de) .zh-sub{font-size:1.06rem;color:#33414f;margin-top:14px;max-width:56ch}
+  :is(#zh,#es,#de) .card h3{font-size:1.25rem;line-height:1.3}
+  :is(#zh,#es,#de) .card h3 .en{display:block;font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;color:var(--steel);margin-top:6px}
+  :is(#zh,#es,#de) .card p{flex:none}
+  :is(#zh,#es,#de) .card p + p{margin-top:12px}
+  :is(#zh,#es,#de) .card ul{margin:0 0 0 1.1em;font-size:.97rem;color:#3c4956}
+  :is(#zh,#es,#de) .card ul + ul{margin-top:12px}
 
-  /* ---- Process strip ---- */
+    :is(#es,#de) h2{max-width:26ch}
+  :is(#es,#de) .lang-note{font-size:.93rem;color:var(--steel);margin-top:10px;max-width:56ch}
+  .langrow{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.08em;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+  .langrow .k{text-transform:uppercase;opacity:.7}
+  .langrow a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+  #assistant .a-lang{display:inline-block;margin-top:18px;font:700 .78rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--sky);border-radius:4px;padding:6px 10px}
+  #assistant .a-notice a{color:inherit}
+
+/* ---- Process strip ---- */
   #process{background:var(--panel);color:var(--paper)}
   #process h2{color:var(--paper)}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:44px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1)}
@@ -392,6 +400,7 @@
         <a class="btn btn-ghost" href="details.html">Details &amp; more</a>
         <a class="btn btn-ghost" href="faq.html">FAQ</a>
       </div>
+      <p class="langrow"><span class="k">Also in</span><a href="#es" lang="es" hreflang="es">Espa&ntilde;ol</a><a href="#de" lang="de" hreflang="de">Deutsch</a><a href="#zh" lang="zh-Hans" hreflang="zh-Hans">中文</a></p>
       <div class="plate" aria-label="Example US registration tail number">
         <span class="flag">US REG</span>
         <span class="num">N<span class="dim">·</span>NOV<span class="dim">·</span>26</span>
@@ -405,6 +414,7 @@
       <p class="sec-eyebrow">Talk to us now</p>
       <h2>Ask our welcome assistant about registering your aircraft.</h2>
       <p class="a-lead">A live AI assistant can explain how US registration works for non-US owners and take down your aircraft and contact details. Bill then gets back to you directly.</p>
+      <p class="a-lang">This conversation is in English only</p>
       <div class="a-grid">
         <div>
           <div class="a-stage" id="a-stage">
@@ -424,7 +434,7 @@
         </div>
       </div>
       <div class="a-notice">
-        <p><strong>You are talking to an AI, not a person.</strong> It speaks English only and cannot give legal or tax advice, quote prices, or confirm whether you qualify.</p>
+        <p><strong>You are talking to an AI, not a person.</strong> It speaks and understands English only (<a href="#es" lang="es">informaci&oacute;n en espa&ntilde;ol</a>, <a href="#de" lang="de">Informationen auf Deutsch</a>, <a href="#zh" lang="zh-Hans">中文</a>). It cannot give legal or tax advice, quote prices, or confirm whether you qualify.</p>
         <p>A written copy of the conversation is sent to November Aircraft Registration so we can follow up. Please do not share passport, ID, or payment details here.</p>
       </div>
     </div>
@@ -527,6 +537,92 @@
             <li>全球认可度高</li>
             <li>二手交易市场大，转售更方便</li>
             <li>维修与适航标准清晰统一</li>
+          </ul>
+          <ul>
+            <li>Recognized worldwide</li>
+            <li>A large resale market</li>
+            <li>Clear, consistent maintenance and airworthiness standards</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPANISH-LANGUAGE INTRO -->
+  <section id="es">
+    <div class="wrap">
+      <div class="svc-head">
+        <div>
+          <p class="sec-eyebrow">Espa&ntilde;ol · For Spanish-speaking owners</p>
+          <h2 lang="es">Matr&iacute;cula N de EE. UU. para propietarios no estadounidenses.</h2>
+          <p class="zh-sub">US N-registration for non-US owners. Send us your details and Bill replies directly.</p>
+          <p class="lang-note"><span lang="es">El asistente en vivo de esta p&aacute;gina habla solo ingl&eacute;s.</span> The live assistant on this page speaks English only.</p>
+        </div>
+        <a class="btn btn-primary" href="#start"><span lang="es">Escr&iacute;banos</span> · Write to us</a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="idx">01</span>
+          <h3><span lang="es">Qui&eacute;nes somos</span><span class="en">Who we are</span></h3>
+          <p lang="es">Hola, soy Bill, de November Aircraft Registration, en Reno, Nevada. Ayudamos a personas que no son ciudadanas de Estados Unidos a matricular sus aeronaves ante la FAA (matr&iacute;cula N). Env&iacute;enos sus datos con el formulario y le responderemos directamente.</p>
+          <p>Hello, I&rsquo;m Bill at November Aircraft Registration in Reno, Nevada. We help non-US citizens register aircraft with the FAA (N-number). Send us your details with the form and we will reply directly.</p>
+        </article>
+        <article class="card">
+          <span class="idx">02</span>
+          <h3><span lang="es">&iquest;Puede alguien que no es ciudadano de EE. UU. tener una aeronave con matr&iacute;cula N?</span><span class="en">Can a non-US citizen have an N-registered aircraft?</span></h3>
+          <p lang="es">S&iacute;. La FAA establece qui&eacute;n puede matricular, pero existen v&iacute;as legales y bien establecidas para que los propietarios no estadounidenses lo hagan. La v&iacute;a adecuada depende de su situaci&oacute;n.</p>
+          <p>Yes. The FAA has rules on who may register, but there are lawful, well-established ways for non-US owners to do it. The right approach depends on your situation.</p>
+        </article>
+        <article class="card">
+          <span class="idx">03</span>
+          <h3><span lang="es">&iquest;Por qu&eacute; muchos propietarios eligen la matr&iacute;cula N de EE. UU.?</span><span class="en">Why do many owners choose US N-registration?</span></h3>
+          <ul lang="es">
+            <li>Reconocida en todo el mundo</li>
+            <li>Un amplio mercado de reventa</li>
+            <li>Normas claras y uniformes de mantenimiento y aeronavegabilidad</li>
+          </ul>
+          <ul>
+            <li>Recognized worldwide</li>
+            <li>A large resale market</li>
+            <li>Clear, consistent maintenance and airworthiness standards</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GERMAN-LANGUAGE INTRO -->
+  <section id="de">
+    <div class="wrap">
+      <div class="svc-head">
+        <div>
+          <p class="sec-eyebrow">Deutsch · For German-speaking owners</p>
+          <h2 lang="de">US-N-Registrierung f&uuml;r Eigent&uuml;mer ohne US-Staatsb&uuml;rgerschaft.</h2>
+          <p class="zh-sub">US N-registration for non-US owners. Send us your details and Bill replies directly.</p>
+          <p class="lang-note"><span lang="de">Der Live-Assistent auf dieser Seite spricht nur Englisch.</span> The live assistant on this page speaks English only.</p>
+        </div>
+        <a class="btn btn-primary" href="#start"><span lang="de">Schreiben Sie uns</span> · Write to us</a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="idx">01</span>
+          <h3><span lang="de">Wer wir sind</span><span class="en">Who we are</span></h3>
+          <p lang="de">Guten Tag, ich bin Bill von November Aircraft Registration in Reno, Nevada. Wir unterst&uuml;tzen Personen ohne US-Staatsb&uuml;rgerschaft bei der Registrierung ihrer Luftfahrzeuge bei der FAA (N-Kennzeichen). Senden Sie uns Ihre Angaben &uuml;ber das Formular, und wir melden uns direkt bei Ihnen.</p>
+          <p>Hello, I&rsquo;m Bill at November Aircraft Registration in Reno, Nevada. We help non-US citizens register aircraft with the FAA (N-number). Send us your details with the form and we will reply directly.</p>
+        </article>
+        <article class="card">
+          <span class="idx">02</span>
+          <h3><span lang="de">Kann jemand ohne US-Staatsb&uuml;rgerschaft ein N-registriertes Luftfahrzeug haben?</span><span class="en">Can a non-US citizen have an N-registered aircraft?</span></h3>
+          <p lang="de">Ja. Die FAA legt fest, wer registrieren darf, doch es gibt rechtm&auml;&szlig;ige, bew&auml;hrte Wege f&uuml;r Eigent&uuml;mer ohne US-Staatsb&uuml;rgerschaft. Welcher Weg der richtige ist, h&auml;ngt von Ihrer Situation ab.</p>
+          <p>Yes. The FAA has rules on who may register, but there are lawful, well-established ways for non-US owners to do it. The right approach depends on your situation.</p>
+        </article>
+        <article class="card">
+          <span class="idx">03</span>
+          <h3><span lang="de">Warum entscheiden sich viele Eigent&uuml;mer f&uuml;r die US-N-Registrierung?</span><span class="en">Why do many owners choose US N-registration?</span></h3>
+          <ul lang="de">
+            <li>Weltweit anerkannt</li>
+            <li>Ein gro&szlig;er Wiederverkaufsmarkt</li>
+            <li>Klare, einheitliche Standards f&uuml;r Wartung und Luftt&uuml;chtigkeit</li>
           </ul>
           <ul>
             <li>Recognized worldwide</li>
