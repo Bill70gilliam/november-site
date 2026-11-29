@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Multi-language test AI — November Aircraft Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0b1622;--panel:#0f2137;--steel:#5b7085;--paper:#f5f3ec;--line:#c9c3b3;--signal:#e8563f;--sky:#7fb2d4;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--paper);background:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid rgba(255,255,255,.08)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none}
+  .roundel{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at center,var(--signal) 0 30%,var(--white) 30% 58%,var(--panel) 58% 100%);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--sky);padding:4px 10px;border-radius:3px}
+  main.wrap{padding-top:44px;padding-bottom:72px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--signal)}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.08;margin:10px 0 14px;text-wrap:balance}
+  .lead{color:#c7d0d9;max-width:62ch;font-size:1.05rem}
+  .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:28px;margin-top:34px;align-items:start}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .stage{position:relative;background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+  .stage video{width:100%;height:100%;object-fit:cover;display:none}
+  .stage[data-live="1"] video{display:block}
+  .stage .idle{padding:24px;text-align:center;color:#c7d0d9;max-width:34ch}
+  .stage[data-live="1"] .idle{display:none}
+  .idle .big{font-family:'Fraunces',Georgia,serif;font-size:1.35rem;color:#fff;margin-bottom:6px}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  button{font:600 1rem 'Inter',sans-serif;border-radius:6px;padding:14px 26px;cursor:pointer;border:1px solid transparent}
+  #a-start{background:var(--signal);color:#fff}
+  #a-start:hover{background:#d8452f}
+  #a-stop{background:transparent;color:var(--paper);border-color:rgba(255,255,255,.35)}
+  #a-stop:hover{border-color:#fff}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+  [hidden]{display:none!important}
+  #a-status{margin-top:14px;min-height:1.6em;color:#c7d0d9}
+  #a-status[data-kind="error"]{color:#ffb4a6}
+  #a-status[data-kind="live"]{color:#9fd8a8}
+  #a-status[data-kind="done"]{color:#fff;font-weight:600}
+  .panel{background:var(--paper);color:var(--ink);border-radius:10px;padding:22px 22px 18px}
+  .panel h2{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:10px}
+  #a-log{height:300px;overflow-y:auto;font-size:.95rem}
+  #a-log:empty::before{content:"What you and the assistant say will appear here.";color:var(--steel)}
+  #a-log p{margin-bottom:10px;overflow-wrap:anywhere}
+  #a-log .you strong{color:var(--signal)}
+  .notice{margin-top:26px;border-left:3px solid var(--sky);padding:4px 0 4px 16px;color:#c7d0d9;font-size:.93rem;max-width:70ch}
+  .notice p+p{margin-top:8px}
+  .step{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-top:30px}
+  .choose{margin-top:12px;border:2px solid var(--sky);border-radius:10px;padding:20px 20px 22px;background:var(--panel)}
+  .choose[data-chosen="1"]{border-color:rgba(255,255,255,.14)}
+  .choose .must{font-family:'Fraunces',Georgia,serif;font-size:1.3rem;color:#fff;margin-bottom:14px}
+  .langs{display:flex;flex-wrap:wrap;gap:10px}
+  .langs button{background:transparent;color:var(--paper);border:1px solid rgba(255,255,255,.4);padding:13px 20px;font-size:1.02rem}
+  .langs button:hover{border-color:#fff}
+  .langs button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+  .langs button:disabled{opacity:.5;cursor:not-allowed}
+  #a-start:disabled{background:#4a5560;color:#aab3bb;cursor:not-allowed}
+  .alt{margin-top:26px;font-size:.95rem;color:#c7d0d9}
+  .alt a{color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><span class="roundel" aria-hidden="true"></span>November Aircraft Registration</a>
+    <span class="tag">Multi-language test</span>
+  </div>
+</header>
+<main class="wrap" id="assistant" data-token-url="https://november-multilingual.bill70gilliam.workers.dev/" data-mail-url="https://formsubmit.co/ajax/info@november-registration.com">
+  <p class="eyebrow">Multi-language test AI</p>
+  <h1 id="t-title">Talk to our assistant in your own language.</h1>
+  <p class="lead" id="t-lead">A live AI assistant can explain how US registration works for non-US owners and take down your aircraft and contact details. Bill then gets back to you directly.</p>
+
+  <p class="step">Step 1</p>
+  <div class="choose" id="a-choose">
+    <p class="must" id="t-must">Choose your language to start &middot; Elija su idioma &middot; Sprache w&auml;hlen &middot; 请选择语言</p>
+    <div class="langs" id="a-langs" role="group" aria-label="Language">
+      <button type="button" data-lang="es" lang="es" aria-pressed="false">Espa&ntilde;ol</button>
+      <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+      <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
+      <button type="button" data-lang="fr" lang="fr" aria-pressed="false">Fran&ccedil;ais</button>
+      <button type="button" data-lang="pt" lang="pt" aria-pressed="false">Portugu&ecirc;s</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <p class="step">Step 2</p>
+  <div class="grid" style="margin-top:12px">
+    <div>
+      <div class="stage" id="a-stage">
+        <div class="idle"><p class="big" id="t-idle1">Choose a language above.</p><p id="t-idle2">Then press the button, allow your microphone, and speak normally. Your camera stays off.</p></div>
+        <video id="a-video" autoplay playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="a-start" type="button" disabled>Choose a language first</button>
+        <button id="a-stop" type="button" hidden>End conversation</button>
+      </div>
+      <p id="a-status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="panel">
+      <h2 id="t-conv">Conversation</h2>
+      <div id="a-log" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="notice">
+    <p id="t-notice1"><strong>You are talking to an AI, not a person.</strong> It cannot give legal or tax advice, quote prices, or confirm whether you qualify.</p>
+    <p id="t-notice2">A written copy of the conversation is sent to November Aircraft Registration so we can follow up. Please do not share passport, ID, or payment details here.</p>
+    <p>This is a test. Each conversation is short, a few minutes at most. The English-only welcome assistant is on the <a href="/#assistant">home page</a>.</p>
+  </div>
+  <p class="alt">Prefer another way? Call or text <a href="tel:+14015428641">+1 401 542 8641</a>, email <a href="mailto:info@november-registration.com">info@november-registration.com</a>, or use the <a href="/#start">enquiry form</a>.</p>
+</main>
+<script type="module">
+const root = document.getElementById("assistant");
+const TOKEN_URL = root.dataset.tokenUrl || "";
+const MAIL_URL = root.dataset.mailUrl || "";
+const $ = (id) => document.getElementById(id);
+const video = $("a-video"), startBtn = $("a-start"), stopBtn = $("a-stop");
+const statusEl = $("a-status"), logEl = $("a-log"), stage = $("a-stage"), choose = $("a-choose");
+const langBtns = [...document.querySelectorAll("#a-langs button")];
+
+const T = {
+  en: { name: "English", start: "Talk to the assistant", stop: "End conversation", idle1: "Ready when you are.", idle2: "Press the button, allow your microphone, and speak normally. Your camera stays off.", wait: "Getting the assistant ready. This can take up to half a minute.", live: "Connected. Just talk; the assistant can hear you.", done: "Thank you. Your conversation has been passed to Bill, who will get back to you directly.", ended: "Conversation ended.", mic: "The assistant needs your microphone. Please allow it in your browser and try again.", net: "Your browser or network is blocking live calls. Please use the form or phone instead.", busy: "The assistant is not available right now. Please try again later, or use the form or phone.", fail: "The assistant could not start. Please use the form or phone instead.", off: "The assistant is not switched on yet.", conv: "Conversation", you: "You", them: "Assistant", n1: "<strong>You are talking to an AI, not a person.</strong> It cannot give legal or tax advice, quote prices, or confirm whether you qualify.", n2: "A written copy of the conversation is sent to November Aircraft Registration so we can follow up. Please do not share passport, ID, or payment details here." },
+  es: { name: "Español", start: "Hablar con el asistente", stop: "Terminar la conversación", idle1: "Cuando usted quiera.", idle2: "Pulse el botón, permita el uso del micrófono y hable con normalidad. Su cámara permanece apagada.", wait: "Preparando el asistente. Puede tardar hasta medio minuto.", live: "Conectado. Hable con normalidad; el asistente le escucha.", done: "Gracias. Su conversación se ha enviado a Bill, quien le responderá directamente.", ended: "Conversación terminada.", mic: "El asistente necesita su micrófono. Permítalo en su navegador e inténtelo de nuevo.", net: "Su navegador o su red bloquea las llamadas en vivo. Utilice el formulario o el teléfono.", busy: "El asistente no está disponible en este momento. Inténtelo más tarde o utilice el formulario o el teléfono.", fail: "El asistente no pudo iniciarse. Utilice el formulario o el teléfono.", off: "El asistente aún no está activado.", conv: "Conversación", you: "Usted", them: "Asistente", n1: "<strong>Está hablando con una IA, no con una persona.</strong> No puede dar asesoramiento legal ni fiscal, indicar precios ni confirmar si usted cumple los requisitos.", n2: "Se envía una copia escrita de la conversación a November Aircraft Registration para darle seguimiento. No comparta aquí datos de pasaporte, de identidad ni de pago." },
+  de: { name: "Deutsch", start: "Mit dem Assistenten sprechen", stop: "Gespräch beenden", idle1: "Bereit, wenn Sie es sind.", idle2: "Klicken Sie auf die Schaltfläche, erlauben Sie das Mikrofon und sprechen Sie ganz normal. Ihre Kamera bleibt aus.", wait: "Der Assistent wird vorbereitet. Das kann bis zu einer halben Minute dauern.", live: "Verbunden. Sprechen Sie einfach; der Assistent hört Sie.", done: "Vielen Dank. Ihr Gespräch wurde an Bill weitergeleitet, der sich direkt bei Ihnen meldet.", ended: "Gespräch beendet.", mic: "Der Assistent benötigt Ihr Mikrofon. Bitte erlauben Sie es im Browser und versuchen Sie es erneut.", net: "Ihr Browser oder Netzwerk blockiert Live-Gespräche. Bitte nutzen Sie das Formular oder das Telefon.", busy: "Der Assistent ist im Moment nicht verfügbar. Bitte versuchen Sie es später erneut oder nutzen Sie das Formular oder das Telefon.", fail: "Der Assistent konnte nicht gestartet werden. Bitte nutzen Sie das Formular oder das Telefon.", off: "Der Assistent ist noch nicht eingeschaltet.", conv: "Gespräch", you: "Sie", them: "Assistent", n1: "<strong>Sie sprechen mit einer KI, nicht mit einem Menschen.</strong> Sie kann keine Rechts- oder Steuerberatung geben, keine Preise nennen und nicht bestätigen, ob Sie die Voraussetzungen erfüllen.", n2: "Eine schriftliche Kopie des Gesprächs wird an November Aircraft Registration gesendet, damit wir uns bei Ihnen melden können. Bitte geben Sie hier keine Pass-, Ausweis- oder Zahlungsdaten an." },
+  zh: { name: "中文", start: "与助手对话", stop: "结束对话", idle1: "随时可以开始。", idle2: "请点击按钮,允许使用麦克风,然后正常说话。您的摄像头保持关闭。", wait: "正在准备助手,最多可能需要半分钟。", live: "已连接。请直接说话,助手可以听到您。", done: "谢谢。您的对话已转交给 Bill,他会直接与您联系。", ended: "对话已结束。", mic: "助手需要使用您的麦克风。请在浏览器中允许后重试。", net: "您的浏览器或网络阻止了实时通话。请改用表格或电话。", busy: "助手暂时无法使用。请稍后再试,或使用表格或电话。", fail: "助手无法启动。请改用表格或电话。", off: "助手尚未开通。", conv: "对话记录", you: "您", them: "助手", n1: "<strong>您正在与人工智能对话,而不是真人。</strong>它不能提供法律或税务建议,不能报价,也不能确认您是否符合条件。", n2: "对话的文字记录会发送给 November Aircraft Registration,以便我们跟进。请不要在此提供护照、身份证件或付款信息。" },
+  fr: { name: "Français", start: "Parler à l'assistant", stop: "Terminer la conversation", idle1: "Quand vous voulez.", idle2: "Appuyez sur le bouton, autorisez votre microphone et parlez normalement. Votre caméra reste éteinte.", wait: "Préparation de l'assistant. Cela peut prendre jusqu'à une demi-minute.", live: "Connecté. Parlez simplement ; l'assistant vous entend.", done: "Merci. Votre conversation a été transmise à Bill, qui vous répondra directement.", ended: "Conversation terminée.", mic: "L'assistant a besoin de votre microphone. Autorisez-le dans votre navigateur et réessayez.", net: "Votre navigateur ou votre réseau bloque les appels en direct. Utilisez le formulaire ou le téléphone.", busy: "L'assistant n'est pas disponible pour le moment. Réessayez plus tard ou utilisez le formulaire ou le téléphone.", fail: "L'assistant n'a pas pu démarrer. Utilisez le formulaire ou le téléphone.", off: "L'assistant n'est pas encore activé.", conv: "Conversation", you: "Vous", them: "Assistant", n1: "<strong>Vous parlez à une IA, pas à une personne.</strong> Elle ne peut pas donner de conseils juridiques ou fiscaux, indiquer de prix ni confirmer votre admissibilité.", n2: "Une copie écrite de la conversation est envoyée à November Aircraft Registration pour assurer le suivi. Ne communiquez ici aucune donnée de passeport, d'identité ou de paiement." },
+  pt: { name: "Português", start: "Falar com o assistente", stop: "Terminar a conversa", idle1: "Quando quiser.", idle2: "Clique no botão, permita o uso do microfone e fale normalmente. A sua câmera permanece desligada.", wait: "Preparando o assistente. Pode levar até meio minuto.", live: "Conectado. Fale normalmente; o assistente está ouvindo.", done: "Obrigado. A sua conversa foi encaminhada ao Bill, que responderá diretamente.", ended: "Conversa terminada.", mic: "O assistente precisa do seu microfone. Permita-o no navegador e tente novamente.", net: "O seu navegador ou a sua rede está bloqueando chamadas ao vivo. Use o formulário ou o telefone.", busy: "O assistente não está disponível no momento. Tente mais tarde ou use o formulário ou o telefone.", fail: "Não foi possível iniciar o assistente. Use o formulário ou o telefone.", off: "O assistente ainda não está ativado.", conv: "Conversa", you: "Você", them: "Assistente", n1: "<strong>Você está falando com uma IA, não com uma pessoa.</strong> Ela não pode dar aconselhamento jurídico ou fiscal, informar preços nem confirmar se você se qualifica.", n2: "Uma cópia escrita da conversa é enviada à November Aircraft Registration para darmos seguimento. Não informe aqui dados de passaporte, de identidade ou de pagamento." },
+};
+
+let lang = "";
+let client = null;
+let lines = [];            // { who: "Visitor" | "Assistant", text }
+let sent = false;
+let ending = false;
+const t = (k) => (T[lang] || T.en)[k];
+
+function setStatus(text, kind) { statusEl.textContent = text; statusEl.dataset.kind = kind || ""; }
+function setRunning(on) {
+  startBtn.hidden = on; stopBtn.hidden = !on; stage.dataset.live = on ? "1" : "";
+  for (const b of langBtns) b.disabled = on;
+}
+
+function pick(code) {
+  if (client || !T[code]) return;
+  lang = code;
+  for (const b of langBtns) b.setAttribute("aria-pressed", b.dataset.lang === code ? "true" : "false");
+  choose.dataset.chosen = "1";
+  root.lang = code === "zh" ? "zh-Hans" : code;
+  startBtn.disabled = false; startBtn.textContent = t("start"); stopBtn.textContent = t("stop");
+  $("t-idle1").textContent = t("idle1"); $("t-idle2").textContent = t("idle2");
+  $("t-conv").textContent = t("conv"); $("t-notice1").innerHTML = t("n1"); $("t-notice2").textContent = t("n2");
+  setStatus("", "");
+}
+
+function render() {
+  logEl.textContent = "";
+  for (const l of lines) {
+    if (!l.text.trim()) continue;
+    const p = document.createElement("p");
+    const b = document.createElement("strong");
+    b.textContent = (l.who === "Visitor" ? t("you") : t("them")) + ": ";
+    p.append(b, l.text.trim());
+    p.className = l.who === "Visitor" ? "you" : "them";
+    logEl.append(p);
+  }
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function transcriptText() { return lines.filter((l) => l.text.trim()).map((l) => l.who + ": " + l.text.trim()).join("\n\n"); }
+
+async function mailTranscript(keepalive) {
+  if (sent || !MAIL_URL || !lines.some((l) => l.who === "Visitor" && l.text.trim())) return;
+  sent = true;
+  try {
+    await fetch(MAIL_URL, {
+      method: "POST",
+      keepalive: !!keepalive,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: "[NOVEMBER AIRCRAFT] Multi-language test assistant conversation (" + (T[lang] || T.en).name + ")",
+        _template: "box",
+        Source: "Multi-language test AI on the website",
+        Language: (T[lang] || T.en).name,
+        When: new Date().toString(),
+        Conversation: transcriptText(),
+      }),
+    });
+  } catch (e) { sent = false; }
+}
+
+async function start() {
+  if (!lang || client) return;
+  if (!TOKEN_URL) { setStatus(t("off"), "error"); return; }
+  lines = []; sent = false; ending = false; render();
+  setRunning(true);
+  setStatus(t("wait"), "wait");
+  let c = null;
+  try {
+    const r = await fetch(TOKEN_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang }) });
+    if (!r.ok) { finish(r.status === 429 || r.status === 503 ? t("busy") : t("fail")); return; }
+    const token = (await r.json()).sessionToken;
+    const { createClient, AnamEvent } = await import("https://cdn.jsdelivr.net/npm/@anam-ai/js-sdk@4.29.3/+esm");
+    c = createClient(token);
+    client = c;
+    c.addListener(AnamEvent.VIDEO_PLAY_STARTED, () => { if (c === client) setStatus(t("live"), "live"); });
+    c.addListener(AnamEvent.MESSAGE_HISTORY_UPDATED, (messages) => {
+      if (c !== client) return;
+      lines = (messages || []).map((m) => ({ who: m.role === "user" ? "Visitor" : "Assistant", text: String(m.content || "") }));
+      render();
+    });
+    c.addListener(AnamEvent.MIC_PERMISSION_DENIED, () => { if (c === client) finish(t("mic")); });
+    c.addListener(AnamEvent.CONNECTION_CLOSED, (reason) => {
+      if (c !== client) return;
+      const code = String(reason || "");
+      if (code.includes("MICROPHONE")) finish(t("mic"));
+      else if (code.includes("WEBRTC") || code.includes("SIGNALLING")) finish(t("net"));
+      else finish(null);
+    });
+    await c.streamToVideoElement("a-video");
+  } catch (error) {
+    if (c === client) finish(error && /NotAllowed|Permission|microphone/i.test(String(error.name) + String(error.message)) ? t("mic") : t("fail"));
+  }
+}
+
+async function finish(errorText) {
+  if (ending) return;
+  ending = true;
+  const c = client; client = null;
+  setRunning(false);
+  if (c) { try { await c.stopStreaming(); } catch (e) {} }
+  const talked = lines.some((l) => l.who === "Visitor" && l.text.trim());
+  await mailTranscript(false);
+  if (errorText && !talked) setStatus(errorText, "error");
+  else if (talked) setStatus(t("done"), "done");
+  else setStatus(t("ended"), "");
+}
+
+for (const b of langBtns) b.addEventListener("click", () => pick(b.dataset.lang));
+startBtn.addEventListener("click", start);
+stopBtn.addEventListener("click", () => finish(null));
+window.addEventListener("pagehide", () => { mailTranscript(true); });
+</script>
+</body>
+</html>
