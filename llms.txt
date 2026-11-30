@@ -18,3 +18,4 @@ Key facts:
 - [Alternatives to an owner trust](https://www.november-registration.com/owner-trust-alternatives.html): the routes to an N-number for a non-US owner, compared
 - [FAQ](https://www.november-registration.com/faq.html): who can register, cost, duration, succession and how to start
 - [What the FAA expects of a registered owner](https://www.november-registration.com/faa-owner-obligations.html): the FAA's 2013 Policy Clarification on owner obligations (78 Fed. Reg. 36412) and how each one-aircraft company meets it
+- [Declaration to FAA per 49 U.S.C. § 40102(a)(15) and 14 CFR Part 47](https://www.november-registration.com/faa-declaration.html): the declaration under 28 U.S.C. § 1746 filed with the FAA Aircraft Registry for each one-aircraft company, point by point
