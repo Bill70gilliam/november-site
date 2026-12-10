@@ -21,6 +21,7 @@ Key facts:
 - [Declaration to FAA per 49 U.S.C. § 40102(a)(15) and 14 CFR Part 47](https://www.november-registration.com/faa-declaration.html): the declaration under 28 U.S.C. § 1746 filed with the FAA Aircraft Registry for each one-aircraft company, point by point
 - [Questions non-US owners ask](https://www.november-registration.com/questions.html): index of the question pages below
 - [Can a non-US citizen register an aircraft with the FAA?](https://www.november-registration.com/can-a-non-us-citizen-register-an-aircraft-with-the-faa.html): not in their own name; the lawful routes to an N-number
+- [Can a non-US owner use an LLC for FAA aircraft registration?](https://www.november-registration.com/can-a-non-us-owner-use-an-llc-for-faa-registration.html): yes, when the LLC itself is a citizen of the United States under 49 U.S.C. § 40102(a)(15) and 14 CFR § 47.2; what the law tests and how each one-aircraft company meets it
 - [Owner trust or LLC for a foreign-owned N-registered aircraft?](https://www.november-registration.com/owner-trust-vs-llc-foreign-owned-aircraft.html): side-by-side comparison and what to check
 - [What happens to my N-registration if the trustee has a problem?](https://www.november-registration.com/what-if-the-trustee-has-a-problem.html): the January 2026 invalidations and the questions to ask a provider
 
